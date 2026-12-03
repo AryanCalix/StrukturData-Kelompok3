@@ -117,7 +117,18 @@ int cariLinear(int nim) {
 // ===== SOAL 1: tampilkanData() ===== (Raisa)
 // ============================================================
 void tampilkanData() {
-  // TODO (Raisa): tampilkan seluruh data dalam bentuk tabel
+  cout << "\n"
+       << left << setw(5) << "No" << setw(10) << "NIM" << setw(20)
+       << "Nama Mahasiswa" << setw(8) << "IPK" << setw(10) << "Angkatan"
+       << "\n";
+  cout << string(53, '-') << "\n";
+
+  for (int i = 0; i < jumlahData; i++) {
+    cout << left << setw(5) << (i + 1) << setw(10) << dataMhs[i].nim << setw(20)
+         << dataMhs[i].nama << setw(8) << fixed << setprecision(2)
+         << dataMhs[i].ipk << setw(10) << dataMhs[i].angkatan << "\n";
+  }
+  cout << string(53, '-') << "\n";
 }
 
 // ============================================================
@@ -132,7 +143,12 @@ void tambahData() {
 // ===== SOAL 3: tampilkanMenuUtama() ===== (Raisa)
 // ============================================================
 void tampilkanMenuUtama() {
-  // TODO (Raisa): cetak tampilan menu utama sesuai soal
+  cout << "\n===== MENU DATA MAHASISWA =====\n";
+  cout << "1. Tampilkan data\n";
+  cout << "2. Sorting dan Searching\n";
+  cout << "3. Stack\n";
+  cout << "4. Tambah data\n";
+  cout << "0. Keluar\n";
 }
 
 // ============================================================
