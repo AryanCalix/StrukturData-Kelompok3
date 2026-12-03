@@ -188,21 +188,75 @@ void tampilkanMenuUtama() {
 // ===== SOAL 4: SORTING & SEARCHING ===== (Indra)
 // ============================================================
 void insertionSortNim() {
-  // TODO (Indra): insertion sort NIM terkecil ke terbesar
-  // (set sudahUrut = true setelah selesai)
+  for (int i = 1; i < jumlahData; i++) {
+    Mahasiswa kunci = dataMhs[i];
+    int j = i - 1;
+    while (j >= 0 && dataMhs[j].nim > kunci.nim) {
+      dataMhs[j + 1] = dataMhs[j];
+      j--;
+    }
+    dataMhs[j + 1] = kunci;
+  }
+  sudahUrut = true;
 }
 
 // --- binarySearchNim(): iteratif ---
 int binarySearchNim(int cari) {
-  // TODO (Indra): binary search iteratif, mid = (kiri + kanan) / 2
-  // kembalikan indeks, atau -1 jika tidak ditemukan
-  (void)cari;
+  int kiri = 0;
+  int kanan = jumlahData - 1;
+
+  while (kiri <= kanan) {
+    int mid = (kiri + kanan) / 2;
+    if (dataMhs[mid].nim == cari) {
+      return mid;
+    } else if (dataMhs[mid].nim < cari) {
+      kiri = mid + 1;
+    } else {
+      kanan = mid - 1;
+    }
+  }
   return -1;
 }
 
 // --- submenuSortingSearching() ---
 void submenuSortingSearching() {
-  // TODO (Indra): submenu sorting & searching sesuai soal
+  int pilihan;
+  do {
+    cout << "\n--- SORTING DAN SEARCHING ---\n";
+    cout << "1. Urutkan data (Insertion Sort)\n";
+    cout << "2. Cari data berdasarkan NIM (Binary Search)\n";
+    cout << "0. Kembali\n";
+    pilihan = bacaInt("Pilihan: ");
+
+    switch (pilihan) {
+    case 1:
+      insertionSortNim();
+      tampilkanData();
+      break;
+    case 2: {
+      if (!sudahUrut) {
+        cout << "Data belum diurutkan\n";
+        break;
+      }
+      int nimCari = bacaInt("Masukkan NIM: ");
+      int idx = binarySearchNim(nimCari);
+      if (idx == -1) {
+        cout << "NIM tidak ditemukan\n";
+      } else {
+        cout << idx << "\n";               // BARIS 1: indeks
+        cout << dataMhs[idx].nama << "\n"; // BARIS 2: nama
+        cout << fixed << setprecision(2) << dataMhs[idx].ipk
+             << "\n";                          // BARIS 3: IPK
+        cout << dataMhs[idx].angkatan << "\n"; // BARIS 4: angkatan
+      }
+      break;
+    }
+    case 0:
+      break;
+    default:
+      cout << "Pilihan tidak valid.\n";
+    }
+  } while (pilihan != 0);
 }
 
 // ============================================================
