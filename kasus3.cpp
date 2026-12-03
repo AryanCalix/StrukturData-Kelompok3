@@ -135,8 +135,41 @@ void tampilkanData() {
 // ===== SOAL 2: tambahData() ===== (Iput)
 // ============================================================
 void tambahData() {
-  // TODO (Iput): tambah satu data Mahasiswa ke array utama
-  // (cek kapasitas, set sudahUrut = false setelah data masuk)
+  cout << "\n--- TAMBAH DATA ---\n";
+
+  if (jumlahData >= KAPASITAS) {
+    cout << "Array penuh, data tidak dapat ditambah.\n";
+    return;
+  }
+
+  Mahasiswa m;
+  m.nim = bacaInt("NIM       : ");
+
+  if (cariLinear(m.nim) != -1) {
+    cout << "NIM sudah ada, data tidak ditambahkan.\n";
+    return;
+  }
+
+  cout << "Nama      : ";
+  getline(cin, m.nama);
+  if (m.nama.empty()) {
+    cout << "Nama tidak boleh kosong, data tidak ditambahkan.\n";
+    return;
+  }
+
+  m.ipk = bacaFloat("IPK       : ");
+  if (m.ipk < 0.0f || m.ipk > 4.0f) {
+    cout << "IPK harus antara 0.00 - 4.00, data tidak ditambahkan.\n";
+    return;
+  }
+
+  m.angkatan = bacaInt("Angkatan  : ");
+
+  dataMhs[jumlahData] = m;
+  jumlahData++;
+  sudahUrut = false;
+
+  cout << "Data berhasil ditambahkan.\n";
 }
 
 // ============================================================
@@ -283,9 +316,31 @@ void submenuStack() {
 // ===== SOAL 3: main() ===== (Iput)
 // ============================================================
 int main() {
-  // TODO (Iput): loop menu utama sampai pilih 0
-  // 1 -> tampilkanData(), 2 -> submenuSortingSearching(),
-  // 3 -> submenuStack(), 4 -> tambahData(),
-  // 0 -> cetak "Program selesai"
+  int pilihan;
+  do {
+    tampilkanMenuUtama();
+    pilihan = bacaInt("Pilih menu: ");
+
+    switch (pilihan) {
+    case 1:
+      tampilkanData();
+      break;
+    case 2:
+      submenuSortingSearching();
+      break;
+    case 3:
+      submenuStack();
+      break;
+    case 4:
+      tambahData();
+      break;
+    case 0:
+      cout << "Program selesai\n";
+      break;
+    default:
+      cout << "Menu tidak valid.\n";
+    }
+  } while (pilihan != 0);
+
   return 0;
 }
