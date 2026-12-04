@@ -243,7 +243,6 @@ void submenuSortingSearching() {
       if (idx == -1) {
         cout << "NIM tidak ditemukan\n";
       } else {
-        cout << idx << "\n";               // BARIS 1: indeks
         cout << dataMhs[idx].nama << "\n"; // BARIS 2: nama
         cout << fixed << setprecision(2) << dataMhs[idx].ipk
              << "\n";                          // BARIS 3: IPK
